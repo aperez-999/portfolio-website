@@ -1,0 +1,262 @@
+/* =========================
+   FINAL SCREEN — Scrapbook / memory moment
+   Sage green palette, cozy and emotional
+   ========================= */
+
+.final-container {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #e6f4ea 0%, #d4e9dd 40%, #f3faf6 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft floating background hearts — gentle, not distracting */
+.final-bg-heart {
+  position: absolute;
+  font-size: 1.5rem;
+  opacity: 0.2;
+  pointer-events: none;
+  animation: floatHeart 8s ease-in-out infinite;
+}
+.final-bg-heart.heart-1 { top: 12%; left: 8%;  animation-delay: 0s; }
+.final-bg-heart.heart-2 { top: 70%; right: 12%; animation-delay: 2.5s; }
+.final-bg-heart.heart-3 { bottom: 20%; left: 15%; animation-delay: 5s; }
+@keyframes floatHeart {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.2; }
+  50%      { transform: translateY(-12px) scale(1.05); opacity: 0.35; }
+}
+
+/* Main card — scrapbook page: soft white, layered shadow for depth */
+.final-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem 2rem;
+  border-radius: 24px;
+  text-align: center;
+  max-width: 420px;
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  box-shadow:
+    0 4px 6px rgba(47, 93, 70, 0.06),
+    0 12px 24px rgba(47, 93, 70, 0.08),
+    0 24px 48px rgba(47, 93, 70, 0.06);
+  transition: box-shadow 0.4s ease;
+  animation: cardLayIn 1s ease-out forwards;
+}
+.final-card:hover {
+  box-shadow:
+    0 8px 16px rgba(47, 93, 70, 0.08),
+    0 16px 32px rgba(47, 93, 70, 0.1),
+    0 32px 64px rgba(47, 93, 70, 0.08);
+}
+@keyframes cardLayIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.final-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2f5d46;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+}
+
+.final-subtitle {
+  font-size: 1.1rem;
+  color: #5f8f76;
+  margin: 0 0 1.75rem 0;
+  font-weight: 500;
+}
+
+/* Photo strip — polaroid-style “Us” photos */
+.photo-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.photo-placeholder {
+  width: 110px;
+  position: relative;
+  background: linear-gradient(145deg, #f8fbf9, #eef5f1);
+  border-radius: 10px;
+  box-shadow:
+    0 2px 8px rgba(47, 93, 70, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 10px 0.75rem 10px;
+  min-height: 135px;
+  transform: rotate(-2deg);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.photo-placeholder:nth-child(2) { transform: rotate(1.5deg); }
+.photo-placeholder:nth-child(3) { transform: rotate(-1deg); }
+.photo-placeholder:hover {
+  transform: rotate(0deg) scale(1.04);
+  box-shadow: 0 8px 24px rgba(47, 93, 70, 0.14);
+}
+
+.photo-placeholder .photo-image {
+  width: 100%;
+  height: 82px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #d4e9dd, #e6f4ea);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.photo-placeholder .photo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.photo-placeholder .photo-label {
+  font-size: 0.7rem;
+  color: #5f8f76;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.final-message {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #3d6b56;
+  margin: 0 0 1.5rem 0;
+  max-width: 36ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.play-btn {
+  background: #4caf84;
+  color: white;
+  border: none;
+  padding: 0.85rem 1.5rem;
+  border-radius: 16px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  box-shadow: 0 4px 12px rgba(76, 175, 132, 0.35);
+}
+.play-btn:hover {
+  background: #3f9c73;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(76, 175, 132, 0.45);
+}
+.play-btn:active {
+  transform: translateY(0);
+}
+
+.final-message-emphasis {
+    font-weight: 600;
+    color: #2f5d46;
+  }
+
+.final-music-toggle {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  background: white;
+  border: none;
+  border-radius: 50%;
+  padding: 0.6rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+  z-index: 20;
+}
+
+.photo-large img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.final-music-toggle {
+    position: fixed;
+    top: 1.2rem;
+    right: 1.2rem;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    padding: 0.6rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    z-index: 20;
+  }
+  
+  .photo-large img {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 18px;
+  }
+
+
+
+
+
+/* =========================
+   Staggered fade-ins (unchanged logic, tuned timing)
+   ========================= */
+.fade-delay-1 {
+  animation: fadeUp 0.8s ease forwards;
+}
+
+.fade-delay-2 {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.15s;
+}
+
+.fade-delay-3 {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.35s;
+}
+
+.fade-delay-4 {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.55s;
+}
+
+.fade-delay-5 {
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards;
+  animation-delay: 0.75s;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

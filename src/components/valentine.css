@@ -1,0 +1,334 @@
+.valentine-container {
+    height: 100vh;
+    background: linear-gradient(160deg, #e6f4ea 0%, #d4e9dd 40%, #f3faf6 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Side decorations — real photos, gentle float (hidden on small screens) */
+  .valentine-deco {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    width: 140px;
+    height: 140px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(47, 93, 70, 0.15);
+    border: 3px solid rgba(255, 255, 255, 0.9);
+    display: none;
+    animation: valentineDecoFloat 6s ease-in-out infinite;
+  }
+  .valentine-deco-large {
+    width: 180px;
+    height: 180px;
+  }
+  .valentine-deco-right {
+    animation-delay: 1.5s;
+  }
+  @media (min-width: 900px) {
+    .valentine-deco { display: block; }
+  }
+  .valentine-deco-left { left: 2rem; }
+  .valentine-deco-right { right: 2rem; }
+  .valentine-deco-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @keyframes valentineDecoFloat {
+    0%, 100% { transform: translateY(-50%) translateY(0); }
+    50%      { transform: translateY(-50%) translateY(-10px); }
+  }
+
+  /* Music toggle button */
+  .valentine-music-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: none;
+    background: rgba(255, 255, 255, 0.9);
+    color: #2f5d46;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 30;
+    box-shadow: 0 4px 12px rgba(47, 93, 70, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .valentine-music-toggle:hover {
+    background: rgba(255, 255, 255, 1);
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(47, 93, 70, 0.2);
+  }
+  
+  /* =========================
+     MAIN CARD
+  ========================= */
+  
+  /* Card flip wrapper */
+  .valentine-card-wrapper {
+    perspective: 1000px;
+    z-index: 10;
+  }
+
+  .valentine-card-flip {
+    transition: transform 0.6s ease;
+    transform-style: preserve-3d;
+  }
+
+  .valentine-card-flip.flipping {
+    transform: rotateY(90deg);
+  }
+
+  .card {
+    background: white;
+    padding: 3rem 3.5rem;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    max-width: 420px;
+    z-index: 10;
+    transition: box-shadow 0.4s ease;
+    /* subtle breathing animation */
+    animation: breathe 5s ease-in-out infinite;
+  }
+  .card:hover {
+    box-shadow: 0 24px 48px rgba(47, 93, 70, 0.12);
+  }
+  
+  @keyframes breathe {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.015);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+  
+  /* =========================
+     TEXT
+  ========================= */
+  
+  .title {
+    font-size: 2.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: #2f5d46;
+  }
+
+  .valentine-message {
+    text-align: left;
+    max-width: 42ch;
+    margin: 0 auto 1.5rem auto;
+  }
+
+  .valentine-message-p {
+    font-size: 1rem;
+    line-height: 1.65;
+    color: #2f5d46;
+    margin: 0 0 1rem 0;
+    font-weight: 500;
+  }
+
+  .valentine-message-p:last-child {
+    margin-bottom: 0;
+  }
+
+  .valentine-message-question {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-top: 1.5rem;
+    text-align: center;
+    color: #2d6b4a;
+    opacity: 0;
+    animation: valentineQuestionFadeIn 0.6s ease 4.5s forwards;
+  }
+
+  @keyframes valentineQuestionFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Navigation arrows */
+  .valentine-card-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  .valentine-nav-btn {
+    background: rgba(47, 93, 70, 0.1);
+    border: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    color: #2f5d46;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .valentine-nav-btn:hover {
+    background: rgba(47, 93, 70, 0.2);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(47, 93, 70, 0.15);
+  }
+
+  .valentine-nav-prev {
+    margin-right: auto;
+  }
+
+  .valentine-nav-next {
+    margin-left: auto;
+  }
+  
+  .subtitle {
+    color: #5f8f76;
+    margin-bottom: 2rem;
+  }
+  
+  /* =========================
+     BUTTONS
+  ========================= */
+  
+  .buttons {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+  
+  .yes-btn {
+    background: #4caf84;
+    color: white;
+    border: none;
+    padding: 0.9rem 1.6rem;
+    border-radius: 16px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  }
+  
+  .yes-btn:hover {
+    background: #3f9c73;
+    box-shadow: 0 6px 20px rgba(76, 175, 132, 0.4);
+    transform: translateY(-2px);
+  }
+  
+  .no-btn {
+    background: #e5e7eb;
+    border: none;
+    padding: 0.9rem 1.6rem;
+    border-radius: 16px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .no-btn:hover {
+    background: #dcdce0;
+  }
+  
+  /* =========================
+     FADE IN ANIMATION
+  ========================= */
+  
+  .fade-in {
+    animation: fadeInUp 1s ease forwards;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* =========================
+     FLOATING HEARTS
+  ========================= */
+  
+  .heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    opacity: 0.8;
+    pointer-events: none;
+  }
+  
+  @keyframes floatUp {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-110vh);
+      opacity: 0;
+    }
+  }
+  
+  /* =========================
+     BACKGROUND BLOBS (NEW)
+  ========================= */
+  
+  .bg-blob {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: rgba(127, 191, 155, 0.25);
+    border-radius: 50%;
+    filter: blur(90px);
+    animation: floatBlob 12s ease-in-out infinite;
+    z-index: 1;
+  }
+  
+  .blob-1 {
+    top: 10%;
+    left: 10%;
+  }
+  
+  .blob-2 {
+    bottom: 15%;
+    right: 10%;
+    animation-delay: 3s;
+  }
+  
+  @keyframes floatBlob {
+    0% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-30px);
+    }
+    100% {
+      transform: translateY(0px);
+    }
+  }
